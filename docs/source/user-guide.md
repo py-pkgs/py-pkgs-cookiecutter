@@ -18,17 +18,17 @@ This section provides a high-level walk through of building a Python packge usin
 
 2. Install [`poetry`](https://python-poetry.org/docs/#installation) for your operating system:
 
-    **OS X / Linux / Bash on Windows**
+   **Recommended: Using pipx (all platforms)**
 
-    ```{prompt} bash
-    curl -sSL https://raw.githubusercontent.com/python-poetry/poetry/master/install-poetry.py | python -
-    ```
+   ```{prompt} bash
+   pipx install poetry
+   ```
 
-    **Windows Powershell**
+   **Alternative: Official installation script**
 
-    ```{prompt} powershell
-    (Invoke-WebRequest -Uri https://raw.githubusercontent.com/python-poetry/poetry/master/install-poetry.py -UseBasicParsing).Content | python -
-    ```
+   ```{prompt} bash
+   curl -sSL https://install.python-poetry.org | python3 -
+   ```
 
 3. Generate a Python package file and directory structure.
 
@@ -64,22 +64,22 @@ This section provides a high-level walk through of building a Python packge usin
 
 8. Write tests for your package in module(s) prefixed with *`test_`* in the *`tests/`* directory. Add `pytest` and `pytest-cov` as development dependencies and calcualte the coverage of your tests. Read more about testing and code coverage in [Section 3.7: Testing your package](https://py-pkgs.org/03-how-to-package-a-python#testing-your-package) of the Python Packages book.
 
-    ```{prompt} bash
-    poetry add --dev pytest pytest-cov
-    pytest tests/ --cov=<pkg-name>
-    ```
+   ```{prompt} bash
+    poetry add --group dev pytest pytest-cov
+   pytest tests/ --cov=<pkg-name>
+   ```
 
 9. Create documentation for your package. Add the necessary development depencies listed below and then compile and render documentation to HTML. Read more about testing and code coverage in [Section 3.8: Package documentation](https://py-pkgs.org/03-how-to-package-a-python#package-documentation) of the Python Packages book.
 
-    ```{prompt} bash
-    poetry add --dev myst-nb sphinx-autoapi sphinx-rtd-theme
-    make html --directory docs/
-    ```
+   ```{prompt} bash
+    poetry add --group dev myst-nb sphinx-autoapi sphinx-rtd-theme
+   make html --directory docs/
+   ```
 
 10. Host documentation online with [Read the Docs](https://readthedocs.org/). Read more about hosting on Read the Docs in [Section 3.8.5: Hosting documentation online](https://py-pkgs.org/03-how-to-package-a-python#hosting-documentation-online) of the Python Packages book. Alternatively, you can host on [GitHub Pages](https://pages.github.com) using the [ghp-import](https://github.com/c-w/ghp-import) package as follows:
 
     ```{prompt} bash
-    poetry add --dev ghp-import
+    poetry add --group dev ghp-import
     ghp-import -n -p -f docs/_build/html
     ```
 

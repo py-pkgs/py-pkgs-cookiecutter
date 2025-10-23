@@ -1,3 +1,15 @@
+[project]
+name = "{{ cookiecutter.__package_slug }}"
+version = "{{ cookiecutter.package_version }}"
+description = "{{ cookiecutter.package_short_description }}"
+authors = [
+    {name = "{{ cookiecutter.author_name }}"}
+]
+license = {text = "{{ cookiecutter.open_source_license }}"}
+readme = "README.md"
+requires-python = ">={{ cookiecutter.python_version }}"
+dependencies = []
+
 [tool.poetry]
 name = "{{ cookiecutter.__package_slug }}"
 version = "{{ cookiecutter.package_version }}"
@@ -9,10 +21,14 @@ readme = "README.md"
 [tool.poetry.dependencies]
 python = "^{{ cookiecutter.python_version }}"
 
+[tool.poetry.group.dev.dependencies]
+pytest = "^7.0.0"
+pytest-cov = "^4.0.0"
+
 {% if cookiecutter.include_github_actions == 'ci+cd' -%}
 [tool.semantic_release]
 version_toml = [
-    "pyproject.toml:tool.poetry.version",
+    "pyproject.toml:project.version",
 ]                                                    # version location
 branch = "main"                                      # branch to make releases of
 changelog_file = "CHANGELOG.md"                      # changelog file
