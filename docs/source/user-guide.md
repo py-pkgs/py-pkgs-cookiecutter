@@ -18,17 +18,17 @@ This section provides a high-level walk through of building a Python packge usin
 
 2. Install [`poetry`](https://python-poetry.org/docs/#installation) for your operating system:
 
-    **OS X / Linux / Bash on Windows**
+   **Recommended: Using pipx (all platforms)**
 
-    ```{prompt} bash
-    curl -sSL https://raw.githubusercontent.com/python-poetry/poetry/master/install-poetry.py | python -
-    ```
+   ```{prompt} bash
+   pipx install poetry
+   ```
 
-    **Windows Powershell**
+   **Alternative: Official installation script**
 
-    ```{prompt} powershell
-    (Invoke-WebRequest -Uri https://raw.githubusercontent.com/python-poetry/poetry/master/install-poetry.py -UseBasicParsing).Content | python -
-    ```
+   ```{prompt} bash
+   curl -sSL https://install.python-poetry.org | python3 -
+   ```
 
 3. Generate a Python package file and directory structure.
 
