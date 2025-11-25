@@ -1,10 +1,10 @@
 {
-  "author_name": "Monty Python",
+  "author_name": "Jose Miguel <josemiguel@ztocker.com>",
   "package_name": "mypkg",
   "__package_slug": "{{ cookiecutter.package_name|lower|replace(' ', '_')|replace('-', '_') }}",
   "package_short_description": "A package for doing great things!",
   "package_version": "0.1.0",
-  "python_version": "3.12",
+  "python_version": "3.12.8",
   "open_source_license": [
     "MIT",
     "Apache License 2.0",
@@ -16,7 +16,6 @@
   ],
   "include_github_actions": [
     "no",
-    "ci",
-    "ci+cd"
+    "ci"
   ]
 }
